@@ -15,11 +15,11 @@ jobs:
     - name: Setup FMC Tools packer
     run: |
       mkdir -p tools
-      # 範例 A：從官方 Release 下載打包工具（請替換為說明文件中的實際 URL 與檔名）
-      curl -fsSL "<OFFICIAL_PACKER_URL>" -o tools/wp2-packer
-      chmod +x tools/wp2-packer
+  # 範例 A：從官方 Release 下載打包工具（請替換為說明文件中的實際 URL 與檔名）
+    curl -fsSL "<OFFICIAL_PACKER_URL>" -o tools/wp2-packer
+     chmod +x tools/wp2-packer
     - name: Package .wp2app (Official)
-    run: |
+      run: |
       # 範例：依說明文件填入參數，輸出 quick_hub.wp2app
       ./tools/wp2-packer \
         --manifest manifest.json \
