@@ -1,0 +1,19 @@
+[package]
+name = "quick_hub"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib", "staticlib"]
+
+[dependencies]
+# FMC Tools / Watch Pro 2 Rust SDK bindings (standard no_std target)
+# Replace or uncomment the exact local/git path matching your fmc-tools setup:
+# wp2_sdk = { git = "https://github.com/fmc-tools/wp2-sdk.git" }
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
