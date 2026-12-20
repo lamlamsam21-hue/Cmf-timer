@@ -12,32 +12,38 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-    - name: Setup FMC Tools packer
-    run: |
-      mkdir -p tools
-    curl -fsSL "<https://github.com/lamlamsam21-hue/Cmf-timer/releases>"-o tools/wp2-packer
-    chmod +x tools/wp2-packer
-    - name: Package .wp2app (Official)
-    run: |
-    
-      ./tools/wp2-packer \
-        --manifest manifest.json \
-        --lib target/thumbv7em-none-eabihf/release/libquick_hub.a \
-        --out quick_hub.wp2app
-      
-      - uses: actions/checkout@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
       - name: Install Rust ARMv7 Embedded Target
         uses: dtolnay/rust-toolchain@stable
         with:
           targets: thumbv7em-none-eabihf
+
       - name: Build Release Binary
         run: cargo build --release --target thumbv7em-none-eabihf
+
+      - name: Inspect build artifacts
+        run: ls -la target/thumbv7em-none-eabihf/release/
+
+      - name: Setup FMC Tools packer
+        run: |
+          mkdir -p tools
+          # 替換為你手邊 FMC Tools 說明文件中的實際打包工具下載網址與指令
+          # curl -fsSL "<OFFICIAL_PACKER_URL>" -o tools/wp2-packer
+          # chmod +x tools/wp2-packer
+
       - name: Package .wp2app
         run: |
+          # 若已取得官方打包器，改用官方指令輸出 quick_hub.wp2app（避免手錶報 neither a .wp2app nor an OTA image）
+          # ./tools/wp2-packer --manifest manifest.json --lib target/thumbv7em-none-eabihf/release/libquick_hub.a --out quick_hub.wp2app
+
           mkdir -p dist/quick_hub
           cp manifest.json dist/quick_hub/
           cp target/thumbv7em-none-eabihf/release/libquick_hub.a dist/quick_hub/
-          cd dist && zip -r ../quick_hub.wp2app quick_hub/
+          (cd dist && zip -r ../quick_hub.wp2app quick_hub/)
+          ls -lh quick_hub.wp2app
+
       - name: Publish to GitHub Releases
         uses: softprops/action-gh-release@v2
         with:
