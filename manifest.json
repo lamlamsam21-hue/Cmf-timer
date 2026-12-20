@@ -1,0 +1,9 @@
+{
+  "name": "QuickHub",
+  "id": "com.cmf.quickhub",
+  "version": "0.1.0",
+  "author": "CMF Watch Pro 2 Dev",
+  "entry": "libquick_hub.so",
+  "resolution": [466, 466],
+  "permissions": ["vibrator", "speaker", "rtc"]
+}
