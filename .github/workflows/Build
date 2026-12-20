@@ -1,0 +1,33 @@
+name: Build WP2App
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Rust ARMv7 Embedded Target
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: thumbv7em-none-eabihf
+      - name: Build Release Binary
+        run: cargo build --release --target thumbv7em-none-eabihf
+      - name: Package .wp2app
+        run: |
+          mkdir -p dist/quick_hub
+          cp manifest.json dist/quick_hub/
+          cp target/thumbv7em-none-eabihf/release/libquick_hub.a dist/quick_hub/
+          cd dist && zip -r ../quick_hub.wp2app quick_hub/
+      - name: Publish to GitHub Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v0.1.0-${{ github.run_number }}
+          name: QuickHub v0.1.0 (Build ${{ github.run_number }})
+          files: quick_hub.wp2app
